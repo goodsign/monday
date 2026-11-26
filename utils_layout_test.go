@@ -44,6 +44,13 @@ var dateLayoutTests = []DateLayoutTest{
 		{" -", false, false},
 		{"0800", false, true},
 	}},
+	{"Apostrophe inside a word", "П’ятниця, П'ятниця '06", []dateStringLayoutItem{
+		{"П’ятниця", true, false},
+		{", ", false, false},
+		{"П'ятниця", true, false},
+		{" '", false, false},
+		{"06", false, true},
+	}},
 }
 
 func TestLayoutParser(t *testing.T) {

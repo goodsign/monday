@@ -263,6 +263,7 @@ var formatTests = []FormatTest{
 	{LocaleUkUA, time.Date(2013, 11, 3, 0, 0, 0, 0, time.UTC), "Monday. 2 January 2006", "Неділя. 3 листопада 2013"},
 	{LocaleUkUA, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2006. 2 January. Monday", "2013. 13 травня. Понеділок"},
 	{LocaleUkUA, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2 Jan 2006", "13 тра 2013"},
+	{LocaleUkUA, time.Date(2013, 5, 17, 0, 0, 0, 0, time.UTC), "Monday, 2 January 2006", "П’ятниця, 17 травня 2013"},
 	{LocaleUkUA, time.Date(0, 5, 1, 0, 0, 0, 0, time.UTC), "January", "Травень"},
 	{LocaleUkUA, time.Date(0, 5, 13, 0, 0, 0, 0, time.UTC), "2 January", "13 травня"},
 
