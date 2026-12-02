@@ -42,6 +42,13 @@ func extractLetterSequence(originalStr string, index int) (it dateStringLayoutIt
 			isWord = unicode.IsLetter(rne)
 			isDigit = unicode.IsDigit(rne)
 		} else {
+			// An apostrophe between two letters is part of the word, e.g. uk_UA "П’ятниця".
+			if isWord && (rne == '’' || rne == '\'') {
+				if next, _ := utf8.DecodeRune(bytesToParse); unicode.IsLetter(next) {
+					letters.WriteRune(rne)
+					continue
+				}
+			}
 			if (isWord && (!unicode.IsLetter(rne) && !unicode.IsDigit(rne))) ||
 				(isDigit && !unicode.IsDigit(rne)) ||
 				(!isWord && unicode.IsLetter(rne)) ||
