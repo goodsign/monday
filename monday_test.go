@@ -284,6 +284,7 @@ var formatTests = []FormatTest{
 	{LocaleZhCN, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2006年 Jan 2日", "2013年 5 13日"},
 	{LocaleZhCN, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2006年 January 2日", "2013年 5 月 13日"},
 	{LocaleZhCN, time.Date(0, 5, 1, 0, 0, 0, 0, time.UTC), "January", "5 月"},
+	{LocaleZhCN, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2006年 1 月 2日", "2013年 5 月 13日"},
 
 	{LocaleZhTW, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2006-01-2", "2013-05-13"},
 	{LocaleZhTW, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2006/1/2 Monday", "2013/5/13 星期一"},
@@ -292,6 +293,7 @@ var formatTests = []FormatTest{
 	{LocaleZhTW, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2006年 Jan 2日", "2013年 5 13日"},
 	{LocaleZhTW, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2006年 January 2日", "2013年 5 月 13日"},
 	{LocaleZhTW, time.Date(0, 5, 1, 0, 0, 0, 0, time.UTC), "January", "5 月"},
+	{LocaleZhTW, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2006年 1 月 2日", "2013年 5 月 13日"},
 
 	{LocaleZhHK, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2006-01-2", "2013-05-13"},
 	{LocaleZhHK, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2006/1/2 Monday", "2013/5/13 星期一"},
@@ -300,6 +302,7 @@ var formatTests = []FormatTest{
 	{LocaleZhHK, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2006年 Jan 2日", "2013年 5 13日"},
 	{LocaleZhHK, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2006年 January 2日", "2013年 5 月 13日"},
 	{LocaleZhHK, time.Date(0, 5, 1, 0, 0, 0, 0, time.UTC), "January", "5 月"},
+	{LocaleZhHK, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2006年 1 月 2日", "2013年 5 月 13日"},
 
 	{LocaleKoKR, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2006/01/2", "2013/05/13"},
 	{LocaleKoKR, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2006/1/2 Monday", "2013/5/13 월요일"},
@@ -309,6 +312,8 @@ var formatTests = []FormatTest{
 	{LocaleKoKR, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2006 Jan 2", "2013 5월 13"},
 	{LocaleKoKR, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2006 January 2", "2013 5월 13"},
 	{LocaleKoKR, time.Date(0, 5, 1, 0, 0, 0, 0, time.UTC), "January", "5월"},
+	{LocaleKoKR, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2006년1월2일", "2013년5월13일"},
+	{LocaleKoKR, time.Date(2013, 9, 13, 0, 0, 0, 0, time.UTC), "2006 Jan 2", "2013 9월 13"},
 
 	{LocaleJaJP, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2006/01/2", "2013/05/13"},
 	{LocaleJaJP, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2006/1/2 Monday", "2013/5/13 月曜日"},
@@ -318,6 +323,9 @@ var formatTests = []FormatTest{
 	{LocaleJaJP, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2006 Jan 2", "2013 5月 13"},
 	{LocaleJaJP, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2006 January 2", "2013 5月 13"},
 	{LocaleJaJP, time.Date(0, 5, 1, 0, 0, 0, 0, time.UTC), "January", "5月"},
+	{LocaleJaJP, time.Date(2020, 3, 25, 0, 0, 0, 0, time.UTC), "発売予定日は2006年1月2日です。", "発売予定日は2020年3月25日です。"},
+	{LocaleJaJP, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2006年1月2日 Monday", "2013年5月13日 月曜日"},
+	{LocaleJaJP, time.Date(2013, 9, 13, 0, 0, 0, 0, time.UTC), "2006 Jan 2", "2013 9月 13"},
 
 	{LocaleElGR, time.Date(2013, 9, 3, 0, 0, 0, 0, time.UTC), "Mon Jan 2 2006", "Τρι Σεπ 3 2013"},
 	{LocaleElGR, time.Date(2013, 9, 4, 0, 0, 0, 0, time.UTC), "Monday Jan 2 2006", "Τετάρτη Σεπ 4 2013"},
@@ -460,6 +468,26 @@ func TestPeriodsCaseIsStable(t *testing.T) {
 			}
 			if parsed.Hour() != 22 {
 				t.Fatalf("Parse(%q, %q) = %s, expected hour 22", layout, txt, parsed)
+			}
+		}
+	}
+}
+
+// ja_JP "12月" has "2月" in it, so the parsed month must not depend on map order.
+func TestParseMonthNumbersIsStable(t *testing.T) {
+	layout := "2006 January 2"
+	for _, locale := range []Locale{LocaleJaJP, LocaleKoKR, LocaleZhCN, LocaleZhTW, LocaleZhHK} {
+		for _, month := range []time.Month{time.November, time.December} {
+			date := time.Date(2013, month, 13, 0, 0, 0, 0, time.UTC)
+			txt := Format(date, layout, locale)
+			for i := 0; i < 100; i++ {
+				parsed, err := Parse(layout, txt, locale)
+				if err != nil {
+					t.Fatalf("%s: Parse(%q, %q) error: %s", locale, layout, txt, err)
+				}
+				if !parsed.Equal(date) {
+					t.Fatalf("%s: Parse(%q, %q) = %s, expected %s", locale, layout, txt, parsed, date)
+				}
 			}
 		}
 	}

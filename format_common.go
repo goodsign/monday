@@ -184,6 +184,33 @@ func createCommonParseFuncWithGenitive(locale Locale) internalParseFunc {
 	}
 }
 
+// replaceMonthNumbers replaces month names made of a number and a suffix (like ja_JP "12月")
+// with their English names. stringToLayoutItems splits such a name into two items, so
+// commonFormatFunc can't match it with 'January' or 'Jan' in the layout.
+//
+// Names are only replaced when the layout has 'January' or 'Jan'. A layout with a
+// numeric month, like "2006年1月2日", has the same "1月" text in it.
+func replaceMonthNumbers(layout, value string, longNames, shortNames map[string]string) string {
+	var names map[string]string
+	var order []string
+	switch {
+	case strings.Contains(layout, "January"):
+		names, order = longNames, monthLongOrder
+	case strings.Contains(layout, "Jan"):
+		names, order = shortNames, monthShortOrder
+	default:
+		return value
+	}
+
+	// Go from December to January, so "12月" is replaced before "2月" can match inside it.
+	for i := len(order) - 1; i >= 0; i-- {
+		if name, ok := names[order[i]]; ok {
+			value = strings.Replace(value, name, order[i], -1)
+		}
+	}
+	return value
+}
+
 func mapToLowerCase(source map[string]string) map[string]string {
 	result := make(map[string]string, len(source))
 	for k, v := range source {
