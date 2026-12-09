@@ -1,7 +1,5 @@
 package monday
 
-import "strings"
-
 // ============================================================
 // Format rules for "zh_CN" locale: Chinese (Mainland)
 // ============================================================
@@ -64,9 +62,9 @@ func parseFuncZhCommon(locale Locale) internalParseFunc {
 		// This means that probably default time package layout IDs like 'January' or 'Jan'
 		// shouldn't be used in Zh_*. But this is a time-compatible package, so someone
 		// might actually use those and we need to replace those before doing standard procedures.
-		for k, v := range knownMonthsLongReverse[locale] {
-			value = strings.Replace(value, k, v, -1)
-		}
+		//
+		// Short month names are plain numbers ("5"), so commonFormatFunc handles them.
+		value = replaceMonthNumbers(layout, value, knownMonthsLong[locale], nil)
 
 		return commonFormatFunc(value, layout,
 			knownDaysShortReverse[locale], knownDaysLongReverse[locale],
