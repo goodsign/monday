@@ -229,7 +229,7 @@ const (
 	DefaultFormatZhHKDateTime = "2006-01-02 15:04"
 	DefaultFormatZhHKTime     = "15:04"
 
-	DefaultFormatKoKRFull     = "2006년1월2일 월요일" // Korean (Korea)
+	DefaultFormatKoKRFull     = "2006년1월2일 Monday" // Korean (Korea)
 	DefaultFormatKoKRLong     = "2006년1월2일"
 	DefaultFormatKoKRMedium   = "2006-01-02"
 	DefaultFormatKoKRShort    = "2006/1/2"
