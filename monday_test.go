@@ -2,6 +2,7 @@ package monday
 
 import (
 	"fmt"
+	"strings"
 	"testing"
 	"time"
 )
@@ -314,6 +315,7 @@ var formatTests = []FormatTest{
 	{LocaleKoKR, time.Date(0, 5, 1, 0, 0, 0, 0, time.UTC), "January", "5월"},
 	{LocaleKoKR, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2006년1월2일", "2013년5월13일"},
 	{LocaleKoKR, time.Date(2013, 9, 13, 0, 0, 0, 0, time.UTC), "2006 Jan 2", "2013 9월 13"},
+	{LocaleKoKR, time.Date(2013, 5, 14, 0, 0, 0, 0, time.UTC), DefaultFormatKoKRFull, "2013년5월14일 화요일"},
 
 	{LocaleJaJP, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2006/01/2", "2013/05/13"},
 	{LocaleJaJP, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2006/1/2 Monday", "2013/5/13 月曜日"},
@@ -501,6 +503,26 @@ func BenchmarkFormat(b *testing.B) {
 			if txt != ts.expected {
 				b.Errorf("failed")
 				continue
+			}
+		}
+	}
+}
+
+func TestFullFormatsWeekday(t *testing.T) {
+	for _, locale := range ListLocales() {
+		layout := FullFormatsByLocale[locale]
+		for day := 13; day <= 19; day++ {
+			date := time.Date(2013, 5, day, 0, 0, 0, 0, time.UTC)
+			txt := Format(date, layout, locale)
+			weekday := Format(date, "Monday", locale)
+			if !strings.Contains(txt, weekday) {
+				t.Errorf("%s: Format(%q) = %q, expected weekday %q", locale, layout, txt, weekday)
+			}
+			parsed, err := Parse(layout, txt, locale)
+			if err != nil {
+				t.Errorf("%s: Parse(%q, %q) error: %s", locale, layout, txt, err)
+			} else if !parsed.Equal(date) {
+				t.Errorf("%s: Parse(%q, %q) = %s, expected %s", locale, layout, txt, parsed, date)
 			}
 		}
 	}
