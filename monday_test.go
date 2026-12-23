@@ -2,6 +2,7 @@ package monday
 
 import (
 	"fmt"
+	"strings"
 	"testing"
 	"time"
 )
@@ -569,6 +570,19 @@ func TestGetLongDays(t *testing.T) {
 		default:
 			if days[0] != knownDaysLong[locale]["Monday"] {
 				t.Error("first day of week should be Monday", days, locale)
+			}
+		}
+	}
+}
+
+func TestGetNamesOfFrenchLocales(t *testing.T) {
+	locales := []Locale{LocaleFrCA, LocaleFrGP, LocaleFrLU, LocaleFrMQ, LocaleFrRE, LocaleFrGF}
+	getters := []func(Locale) []string{GetShortDays, GetLongDays, GetShortMonths, GetLongMonths}
+	for _, locale := range locales {
+		for _, get := range getters {
+			got, want := get(locale), get(LocaleFrFR)
+			if strings.Join(got, ",") != strings.Join(want, ",") {
+				t.Errorf("%s: got %q, want %q", locale, got, want)
 			}
 		}
 	}
