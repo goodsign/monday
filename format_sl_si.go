@@ -7,7 +7,7 @@ package monday
 var longDayNamesSlSI = map[string]string{
 	"Sunday":    "nedelja",
 	"Monday":    "ponedeljek",
-	"Tuesday":   "toret",
+	"Tuesday":   "torek",
 	"Wednesday": "sreda",
 	"Thursday":  "četrtek",
 	"Friday":    "petek",

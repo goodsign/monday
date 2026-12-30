@@ -364,6 +364,7 @@ var formatTests = []FormatTest{
 	{LocaleSlSI, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2 Jan 2006", "13 maj 2013"},
 	{LocaleSlSI, time.Date(0, 5, 1, 0, 0, 0, 0, time.UTC), "January", "maj"},
 	{LocaleSlSI, time.Date(0, 5, 13, 0, 0, 0, 0, time.UTC), "2 January", "13 maj"},
+	{LocaleSlSI, time.Date(2026, 9, 15, 0, 0, 0, 0, time.UTC), "Monday, 2. January 2006", "torek, 15. september 2026"},
 
 	{LocaleEtEE, time.Date(2013, 9, 3, 0, 0, 0, 0, time.UTC), "Mon Jan 2 2006", "T sept 3 2013"},
 	{LocaleEtEE, time.Date(2013, 9, 4, 0, 0, 0, 0, time.UTC), "Monday Jan 2 2006", "kolmapäev sept 4 2013"},
@@ -391,6 +392,8 @@ var formatTests = []FormatTest{
 	{LocaleLvLV, time.Date(2013, 5, 13, 0, 0, 0, 0, time.UTC), "2 Jan 2006", "13 maijs 2013"},
 	{LocaleLvLV, time.Date(0, 5, 1, 0, 0, 0, 0, time.UTC), "January", "maijs"},
 	{LocaleLvLV, time.Date(0, 5, 13, 0, 0, 0, 0, time.UTC), "2 January", "13 maijs"},
+
+	{LocaleLtLT, time.Date(2026, 9, 15, 0, 0, 0, 0, time.UTC), "2 January 2006", "15 rugsėjo 2026"},
 
 	{LocaleSkSK, time.Date(2013, 9, 3, 0, 0, 0, 0, time.UTC), "Mon Jan 2 2006", "ut sep 3 2013"},
 	{LocaleSkSK, time.Date(2013, 9, 4, 0, 0, 0, 0, time.UTC), "Monday Jan 2 2006", "streda sep 4 2013"},
