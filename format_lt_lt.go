@@ -48,7 +48,7 @@ var longMonthNamesGenitiveLtLT = map[string]string{
 	"June":      "birželio",
 	"July":      "liepos",
 	"August":    "rugpjūčio",
-	"September": "rugsėjio",
+	"September": "rugsėjo",
 	"October":   "spalio",
 	"November":  "lapkričio",
 	"December":  "gruodžio",
